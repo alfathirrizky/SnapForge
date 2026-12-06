@@ -41,3 +41,4 @@ Implementasi **Fase 1 MVP** dari [prd_dynamic_multi_event_photobooth_system.md](
    npm run build
    ```
 # SnapForge
+# SnapForge
