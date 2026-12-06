@@ -1,0 +1,17 @@
+{
+  "name": "dynamic-photobooth-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dynamic Multi-Event & Customizable Photobooth System (MERN MVP)",
+  "scripts": {
+    "install:all": "node -e \"const {execSync}=require('child_process'); for (const c of ['npm install','npm --prefix server install','npm --prefix client install']) execSync(c,{stdio:'inherit'})\"",
+    "dev": "concurrently -n API,WEB -c blue,magenta \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
