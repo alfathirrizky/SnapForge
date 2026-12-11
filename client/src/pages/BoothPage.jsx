@@ -77,11 +77,11 @@ function FrameOptionCard({
       className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-4 text-left transition ${
         isLightBg
           ? selected
-            ? 'bg-white shadow-lg shadow-slate-200/80'
-            : 'bg-white shadow-sm hover:border-slate-300 hover:shadow-md'
+            ? 'bg-white text-black shadow-lg shadow-slate-200/80'
+            : 'bg-white text-black shadow-sm hover:border-slate-300 hover:shadow-md'
           : selected
-            ? 'bg-white/15 shadow-lg'
-            : 'bg-black/30 hover:bg-black/45'
+            ? 'bg-white/15 text-black shadow-lg'
+            : 'bg-black/30 text-black hover:bg-black/45'
       }`}
     >
       {selected && (
@@ -137,15 +137,13 @@ function FrameOptionCard({
       <div className="mt-3.5 flex w-full items-center justify-between gap-3">
         <div className="min-w-0">
           <h3
-            className={`truncate text-sm font-bold ${
-              isLightBg ? 'text-slate-900' : 'text-white'
-            }`}
+            className={`truncate text-sm font-bold ${selected ? 'text-black' : isLightBg ? 'text-slate-900' : 'text-white'
+              }`}
           >
             {frame.name}
           </h3>
           <p
-            className={`mt-0.5 text-[11px] ${
-              isLightBg ? 'text-slate-500' : 'text-white/70'
+            className={`mt-0.5 text-[11px] ${ selected ? 'text-black' : isLightBg ? 'text-slate-700' : 'text-white/70'
             }`}
           >
             {resW} × {resH} px
@@ -740,10 +738,10 @@ export default function BoothPage() {
       {stage === 'select-frame' && (
         <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-4 py-10">
           <div className="text-center">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-black">
               Pilih Bingkai Foto Anda
             </h2>
-            <p className="mt-2 text-sm opacity-75 sm:text-base">
+            <p className="mt-2 text-sm opacity-75 sm:text-base text-black">
               Pilih salah satu desain frame di bawah ini sebelum sesi pemotretan dimulai.
             </p>
           </div>
