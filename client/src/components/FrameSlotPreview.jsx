@@ -110,7 +110,7 @@ export default function FrameSlotPreview({ frame, onUpdateSlot }) {
           <img
             src={frame.overlay_url}
             alt={frame.name}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-fill ${
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${
               effectiveMode === 'background' ? 'z-10' : 'z-20'
             }`}
           />

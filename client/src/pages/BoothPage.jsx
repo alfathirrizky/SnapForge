@@ -29,9 +29,9 @@ function getLuminance(hex) {
   const full =
     clean.length === 3
       ? clean
-          .split('')
-          .map((c) => c + c)
-          .join('')
+        .split('')
+        .map((c) => c + c)
+        .join('')
       : clean;
   if (full.length !== 6) return 0;
   const r = parseInt(full.slice(0, 2), 16);
@@ -74,15 +74,14 @@ function FrameOptionCard({
             : 'rgba(255,255,255,0.16)',
         boxShadow: selected ? `0 0 0 2px ${primaryColor}` : undefined,
       }}
-      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-4 text-left transition ${
-        isLightBg
-          ? selected
-            ? 'bg-white text-black shadow-lg shadow-slate-200/80'
-            : 'bg-white text-black shadow-sm hover:border-slate-300 hover:shadow-md'
-          : selected
-            ? 'bg-white/15 text-black shadow-lg'
-            : 'bg-black/30 text-black hover:bg-black/45'
-      }`}
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 p-4 text-left transition ${isLightBg
+        ? selected
+          ? 'bg-white text-black shadow-lg shadow-slate-200/80'
+          : 'bg-white text-black shadow-sm hover:border-slate-300 hover:shadow-md'
+        : selected
+          ? 'bg-white/15 text-black shadow-lg'
+          : 'bg-black/30 text-black hover:bg-black/45'
+        }`}
     >
       {selected && (
         <span
@@ -95,9 +94,8 @@ function FrameOptionCard({
 
       {/* Mini scaled preview of the frame */}
       <div
-        className={`flex h-56 w-full items-center justify-center overflow-hidden rounded-xl p-3.5 ${
-          isLightBg ? 'border border-slate-100 bg-slate-100/90' : 'bg-black/25'
-        }`}
+        className={`flex h-56 w-full items-center justify-center overflow-hidden rounded-xl p-3.5 ${isLightBg ? 'border border-slate-100 bg-slate-100/90' : 'bg-black/25'
+          }`}
       >
         <div
           className="relative max-h-full max-w-full overflow-hidden rounded-lg shadow-md ring-1 ring-black/10"
@@ -143,8 +141,8 @@ function FrameOptionCard({
             {frame.name}
           </h3>
           <p
-            className={`mt-0.5 text-[11px] ${ selected ? 'text-black' : isLightBg ? 'text-slate-700' : 'text-white/70'
-            }`}
+            className={`mt-0.5 text-[11px] ${selected ? 'text-black' : isLightBg ? 'text-slate-700' : 'text-white/70'
+              }`}
           >
             {resW} × {resH} px
           </p>
@@ -153,13 +151,12 @@ function FrameOptionCard({
           style={
             selected ? { backgroundColor: primaryColor, color: primaryText } : undefined
           }
-          className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-            selected
-              ? ''
-              : isLightBg
-                ? 'bg-slate-100 text-slate-700'
-                : 'bg-white/15 text-white'
-          }`}
+          className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${selected
+            ? ''
+            : isLightBg
+              ? 'bg-slate-100 text-slate-700'
+              : 'bg-white/15 text-white'
+            }`}
         >
           {slotCount} Pose
         </span>
@@ -552,9 +549,9 @@ export default function BoothPage() {
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
+      document.documentElement.requestFullscreen?.().catch(() => { });
     } else {
-      document.exitFullscreen?.().catch(() => {});
+      document.exitFullscreen?.().catch(() => { });
     }
   }
 
@@ -686,10 +683,10 @@ export default function BoothPage() {
           style={
             welcome.background_type === 'image' && welcome.background_url
               ? {
-                  backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.6)), url(${welcome.background_url})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                }
+                backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.6)), url(${welcome.background_url})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }
               : undefined
           }
         >
@@ -707,7 +704,7 @@ export default function BoothPage() {
           <p className="mt-3 max-w-xl text-base opacity-85 sm:text-lg">{welcome.subtitle_text}</p>
 
           {welcome.show_camera_preview !== false && (
-            <div className="mt-6 w-full max-w-lg">
+            <div className="mt-6 w-full max-w-2xl">
               <LiveCameraView
                 mirror={Boolean(capture.mirror_camera)}
                 deviceId={selectedDeviceId}
@@ -747,13 +744,12 @@ export default function BoothPage() {
           </div>
 
           <div
-            className={`mt-8 grid gap-6 ${
-              framesList.length === 1
-                ? 'mx-auto w-full max-w-sm grid-cols-1'
-                : framesList.length === 2
-                  ? 'mx-auto w-full max-w-2xl sm:grid-cols-2'
-                  : 'sm:grid-cols-2 lg:grid-cols-3'
-            }`}
+            className={`mt-8 grid gap-6 ${framesList.length === 1
+              ? 'mx-auto w-full max-w-sm grid-cols-1'
+              : framesList.length === 2
+                ? 'mx-auto w-full max-w-2xl sm:grid-cols-2'
+                : 'sm:grid-cols-2 lg:grid-cols-3'
+              }`}
           >
             {framesList.map((frm, idx) => (
               <FrameOptionCard
@@ -804,9 +800,9 @@ export default function BoothPage() {
 
       {/* STAGE 3: CAPTURE & INSTANT REVIEW PER JEPRETAN */}
       {stage === 'capture' && (
-        <div className="flex flex-1 flex-col items-center justify-center px-4 py-6">
+        <div className="flex flex-1 flex-col items-center justify-center px-4 py-6 bg-red-950">
           {/* Top bar */}
-          <div className="mb-4 flex w-full max-w-4xl flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex w-full max-w-6xl flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               {capturePhase === 'idle' && (
                 <button
@@ -819,11 +815,10 @@ export default function BoothPage() {
                 </button>
               )}
               <span
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold ${
-                  isLightBg
-                    ? 'border border-slate-200 bg-white text-slate-700 shadow-sm'
-                    : 'bg-black/45 text-white'
-                }`}
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold ${isLightBg
+                  ? 'border border-slate-200 bg-white text-slate-700 shadow-sm'
+                  : 'bg-black/45 text-white'
+                  }`}
               >
                 {capturePhase === 'review'
                   ? `Foto ${activeSlotIdx + 1} dari ${totalSlots} selesai`
@@ -840,15 +835,14 @@ export default function BoothPage() {
                 <button
                   type="button"
                   onClick={() => setShowGuideOverlay((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
-                    showGuideOverlay
-                      ? isLightBg
-                        ? 'border-blue-300 bg-blue-50 text-blue-700'
-                        : 'border-white/40 bg-white/20 text-white'
-                      : isLightBg
-                        ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
-                        : 'border-white/15 bg-black/40 text-white/75 hover:bg-black/55'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${showGuideOverlay
+                    ? isLightBg
+                      ? 'border-blue-300 bg-blue-50 text-blue-700'
+                      : 'border-white/40 bg-white/20 text-white'
+                    : isLightBg
+                      ? 'border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
+                      : 'border-white/15 bg-black/40 text-white/75 hover:bg-black/55'
+                    }`}
                 >
                   <Eye className="h-3.5 w-3.5" />
                   Panduan Frame
@@ -858,11 +852,10 @@ export default function BoothPage() {
                   type="button"
                   onClick={() => setSoundEnabled((v) => !v)}
                   title={soundEnabled ? 'Matikan suara countdown' : 'Aktifkan suara countdown'}
-                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition ${
-                    isLightBg
-                      ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
-                      : 'border-white/15 bg-black/40 text-white/85 hover:bg-black/55'
-                  }`}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs transition ${isLightBg
+                    ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                    : 'border-white/15 bg-black/40 text-white/85 hover:bg-black/55'
+                    }`}
                 >
                   {soundEnabled ? (
                     <Volume2 className="h-3.5 w-3.5" />
@@ -895,7 +888,7 @@ export default function BoothPage() {
             </div>
           ) : capturePhase === 'review' && currentShotUrl ? (
             /* INSTANT REVIEW SCREEN AFTER EACH SHOT */
-            <div className="flex w-full max-w-3xl flex-col items-center">
+            <div className="flex w-full max-w-6xl flex-col items-center">
               <div className="relative w-full overflow-hidden rounded-3xl border-2 border-white/25 bg-black shadow-2xl">
                 <img
                   src={currentShotUrl}
@@ -946,7 +939,7 @@ export default function BoothPage() {
             </div>
           ) : (
             /* LIVE CAMERA VIEW + COUNTDOWN + OPTIONAL FRAME GUIDE */
-            <div className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl">
+            <div className="relative w-full max-w-6xl overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl">
               <video
                 ref={videoRef}
                 autoPlay
@@ -1009,9 +1002,8 @@ export default function BoothPage() {
                     <span
                       key={idx}
                       style={done || current ? { backgroundColor: theme.primary_color } : undefined}
-                      className={`h-2.5 w-2.5 rounded-full transition ${
-                        done || current ? 'scale-125' : 'bg-white/35'
-                      }`}
+                      className={`h-2.5 w-2.5 rounded-full transition ${done || current ? 'scale-125' : 'bg-white/35'
+                        }`}
                     />
                   );
                 })}
@@ -1059,21 +1051,20 @@ export default function BoothPage() {
 
       {/* STAGE 4: PREVIEW & CONFIRM */}
       {stage === 'preview' && (
-        <div className="flex flex-1 flex-col items-center justify-center px-4 py-8">
+        <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 bg-red-950">
           <h2 className="text-2xl font-bold">Pratinjau Hasil Akhir</h2>
           {renderMs !== null && (
             <p className="mt-1 text-xs opacity-70">Dirender dalam {renderMs} ms</p>
           )}
 
           <div
-            className={`mt-5 overflow-hidden rounded-2xl border p-3 shadow-xl ${
-              isLightBg ? 'border-slate-200 bg-white' : 'border-white/15 bg-black/40'
-            }`}
+            className={`mt-5 overflow-hidden rounded-2xl border p-3 shadow-xl ${isLightBg ? 'border-slate-200 bg-white' : 'border-white/15 bg-black/40'
+              }`}
           >
             <img
               src={compositeDataUrl}
               alt="Hasil Composite"
-              className="max-h-[62vh] w-auto rounded-xl object-contain"
+              className="max-h-[62vh] w-auto rounded-xl object-cover"
             />
           </div>
 
@@ -1115,20 +1106,19 @@ export default function BoothPage() {
 
       {/* STAGE 5: RESULT & SHARE SCREEN */}
       {stage === 'result' && uploadedPhoto && (
-        <div className="flex flex-1 flex-col items-center justify-center px-4 py-8">
+        <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 bg-red-950">
           <div className="mb-4 flex items-center gap-2 text-emerald-500">
             <CheckCircle2 className="h-6 w-6" />
-            <h2 className="text-2xl font-bold" style={{ color: safeTextColor }}>
+            <h2 className="text-2xl font-bold text-white">
               {result.thank_you_text}
             </h2>
           </div>
 
           <div
-            className={`grid max-w-4xl items-center gap-8 rounded-2xl border p-6 shadow-xl backdrop-blur-md md:grid-cols-2 md:p-8 ${
-              isLightBg
-                ? 'border-slate-200 bg-white text-slate-900'
-                : 'border-white/15 bg-black/35 text-white'
-            }`}
+            className={`grid max-w-4xl items-center gap-8 rounded-2xl border p-6 shadow-xl backdrop-blur-md md:grid-cols-2 md:p-8 ${isLightBg
+              ? 'border-slate-200 bg-white text-slate-900'
+              : 'border-white/15 bg-black/35 text-white'
+              }`}
           >
             <div className="flex justify-center">
               <img
